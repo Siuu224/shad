@@ -1,0 +1,14 @@
+name: SODA
+description: SODA subscription response module (script hosted in Siuu224/shad)
+
+mitm:
+  hostnames:
+    - purchase-soda-api.snow.me
+
+scriptings:
+  - http_response:
+      name: SODA
+      match: ^https?:\/\/purchase-soda-api\.snow\.me\/v\d\/purchase\/subscription\/subscriber\/status
+      script_url: https://raw.githubusercontent.com/Siuu224/shad/main/scripts/soda.js
+      update_interval: 86400
+      body_required: true

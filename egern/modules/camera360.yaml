@@ -1,0 +1,14 @@
+name: Camera360
+description: Camera360 response module (script hosted in Siuu224/shad)
+
+mitm:
+  hostnames:
+    - '*.camera360.com'
+
+scriptings:
+  - http_response:
+      name: Camera360
+      match: ^https?:\/\/.*\.camera360\.com\/(api\/(order\/purchase|iap\/check-receipt)|v\d\/operational-positions)
+      script_url: https://raw.githubusercontent.com/Siuu224/shad/main/scripts/camera360.js
+      update_interval: 86400
+      body_required: true

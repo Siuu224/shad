@@ -1,6 +1,6 @@
 # shad
 
-Clean, hardened **Shadowrocket** and **Egern** configurations optimized for Vietnam.
+Clean, hardened **Shadowrocket** and **Egern** configurations optimized for Vietnam. All bundled scripts are audited and hosted directly in this repository — no external third-party script dependencies remain.
 
 ## Import Links
 
@@ -13,21 +13,23 @@ Clean, hardened **Shadowrocket** and **Egern** configurations optimized for Viet
 
 ### Shadowrocket Modules
 
-| Module | Raw URL | Script Source |
-| --- | --- | --- |
-| **Locket Gold** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/Locket_ohb.sgmodule` | This repo |
-| **BeautyPlus** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/BeautyPlus.sgmodule` | This repo |
-| **Camera360** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/Camera360.sgmodule` | Third-party (GitLab, SHA-pinned) |
-| **SODA** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/SODA.sgmodule` | Third-party (GitHub, SHA-pinned) |
-| **SNOW** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/snow.sgmodule` | Third-party (GitHub, SHA-pinned) |
-| **iTunes** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/itunes.sgmodule` | Third-party (GitHub, SHA-pinned) |
+| Module | Raw URL |
+| --- | --- |
+| **Locket Gold** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/Locket_ohb.sgmodule` |
+| **BeautyPlus** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/BeautyPlus.sgmodule` |
+| **Camera360** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/Camera360.sgmodule` |
+| **SODA** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/SODA.sgmodule` |
+| **SNOW** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/snow.sgmodule` |
 
 ### Egern Modules
 
-| Module | Raw URL | Script Source |
-| --- | --- | --- |
-| **Locket Gold** | `https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/locket_gold.yaml` | This repo |
-| **BeautyPlus** | `https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/beautyplus.yaml` | This repo |
+| Module | Raw URL |
+| --- | --- |
+| **Locket Gold** | `https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/locket_gold.yaml` |
+| **BeautyPlus** | `https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/beautyplus.yaml` |
+| **Camera360** | `https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/camera360.yaml` |
+| **SODA** | `https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/soda.yaml` |
+| **SNOW** | `https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/snow.yaml` |
 
 > `scripts/PicArt.js` is kept as a standalone script without a bundled module.
 
@@ -41,7 +43,8 @@ Clean, hardened **Shadowrocket** and **Egern** configurations optimized for Viet
 
 - No `ca-p12` certificates or passphrases are stored in this repository.
 - `MITM`, `http_captures`, and all Egern modules are **disabled by default**.
-- Third-party scripts and modules (`Camera360`, `SODA`, `SNOW`, `iTunes`, `YouTube Enhance`) are **pinned to exact commit SHAs** to prevent unexpected upstream changes.
+- All module scripts (`Locket`, `BeautyPlus`, `Camera360`, `SODA`, `SNOW`) are hosted and audited locally under `scripts/`.
+- Removed `itunes.sgmodule` (upstream `iTunes.js` contains `jsjiami.com.v5` obfuscated code and can break App Store sign-in) and `YouTube Enhance` (referenced unpinned `master` scripts calling an external Cloudflare Worker).
 
 ## Repository Layout
 
@@ -55,7 +58,7 @@ shad/
 ├── egern/
 │   ├── egern.yaml            # Main Egern profile
 │   └── modules/              # Standalone Egern YAML modules
-├── scripts/                  # Cleaned JS scripts
+├── scripts/                  # Audited, self-hosted JS scripts
 └── tools/
     └── validate.py           # Syntax, regex/ReDoS, security, and URL validator
 ```

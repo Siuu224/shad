@@ -326,8 +326,15 @@ modules:
     url: https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/beautyplus.yaml
     update_interval: 86400
     enabled: false
-  # Third-party module pinned to commit SHA for supply-chain safety
-  - name: YouTube Enhance
-    url: https://raw.githubusercontent.com/Maasea/sgmodule/acfc867c2d1bf125ddf4f287bf128317baf28b0e/YouTube.Enhance.sgmodule
+  - name: Camera360
+    url: https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/camera360.yaml
+    update_interval: 86400
+    enabled: false
+  - name: SODA
+    url: https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/soda.yaml
+    update_interval: 86400
+    enabled: false
+  - name: SNOW
+    url: https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/snow.yaml
     update_interval: 86400
     enabled: false

@@ -1,0 +1,14 @@
+name: SNOW
+description: SNOW / Epik subscription response module (script hosted in Siuu224/shad)
+
+mitm:
+  hostnames:
+    - user-snow-api.snow.me
+
+scriptings:
+  - http_response:
+      name: SNOW
+      match: ^https?:\/\/user-snow-api\.snow\.me\/v\d\/purchase\/subscription\/subscriber\/status
+      script_url: https://raw.githubusercontent.com/Siuu224/shad/main/scripts/snow.js
+      update_interval: 86400
+      body_required: true
