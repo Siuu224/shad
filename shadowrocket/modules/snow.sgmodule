@@ -1,0 +1,9 @@
+#!name=SNOW
+#!desc=SNOW module (loads external third-party script from GitHub)
+#!url=https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/snow.sgmodule
+
+[MITM]
+hostname = %APPEND% user-snow-api.snow.me
+
+[Script]
+snow = type=http-response, pattern=^https?:\/\/user-snow-api\.snow\.me\/v\d\/purchase\/subscription\/subscriber\/status, requires-body=true, max-size=1048576, timeout=30, script-update-interval=86400, script-path=https://raw.githubusercontent.com/chxm1023/Rewrite/main/snow.js

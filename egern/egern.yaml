@@ -1,0 +1,340 @@
+# Egern config - Optimized for Vietnam
+# Repo: https://github.com/Siuu224/shad
+# Security: Generate your own CA certificate in Egern before enabling MITM.
+
+http_port: 8200
+socks_port: 8300
+allow_external_connections: false
+vif_only: false
+hide_vpn_icon: false
+compat_route: false
+include_all_networks: true
+include_apns: true
+include_cellular_services: false
+include_local_networks: false
+
+dns:
+  bootstrap:
+    - system
+  upstreams:
+    SecureDNS:
+      - https://cloudflare-dns.com/dns-query
+      - https://dns.google/dns-query
+  forward:
+    - wildcard:
+        match: '*'
+        value: SecureDNS
+  public_ip_lookup_url: https://ifconfig.me/ip
+
+# Add your own proxy nodes below (do not commit credentials or personal nodes).
+proxies: []
+
+policy_groups:
+  - select:
+      name: Lựa chọn Thủ Công
+      policies:
+        - DIRECT
+      icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
+      hidden: false
+
+  - select:
+      name: AI
+      policies:
+        - Hoa Kỳ
+        - Singapore
+        - Nhật Bản
+        - Hàn Quốc
+        - Đài Loan
+        - Hồng Kông
+        - Việt Nam
+        - Lựa chọn Thủ Công
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
+
+  - select:
+      name: Truyền thông quốc tế
+      policies:
+        - Singapore
+        - Hồng Kông
+        - Nhật Bản
+        - Đài Loan
+        - Hàn Quốc
+        - Hoa Kỳ
+        - Việt Nam
+        - Lựa chọn Thủ Công
+      icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png
+
+  - select:
+      name: Google
+      policies:
+        - DIRECT
+        - Singapore
+        - Hồng Kông
+        - Nhật Bản
+        - Đài Loan
+        - Hoa Kỳ
+        - Việt Nam
+        - Lựa chọn Thủ Công
+      icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png
+
+  - select:
+      name: Microsoft
+      policies:
+        - DIRECT
+        - Singapore
+        - Hồng Kông
+        - Nhật Bản
+        - Đài Loan
+        - Hoa Kỳ
+        - Việt Nam
+        - Lựa chọn Thủ Công
+      icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png
+
+  - select:
+      name: Dịch vụ Apple
+      policies:
+        - DIRECT
+        - Singapore
+        - Hồng Kông
+        - Nhật Bản
+        - Đài Loan
+        - Hoa Kỳ
+        - Việt Nam
+        - Lựa chọn Thủ Công
+      icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple_1.png
+
+  - select:
+      name: Telegram
+      policies:
+        - Singapore
+        - Hồng Kông
+        - Nhật Bản
+        - Đài Loan
+        - Hoa Kỳ
+        - Việt Nam
+        - Lựa chọn Thủ Công
+      icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png
+
+  - select:
+      name: Twitter
+      policies:
+        - Singapore
+        - Hồng Kông
+        - Nhật Bản
+        - Đài Loan
+        - Hoa Kỳ
+        - Việt Nam
+        - Lựa chọn Thủ Công
+      icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Twitter.png
+
+  - select:
+      name: Nền tảng chơi game
+      policies:
+        - DIRECT
+        - Singapore
+        - Hồng Kông
+        - Nhật Bản
+        - Đài Loan
+        - Hoa Kỳ
+        - Việt Nam
+        - Lựa chọn Thủ Công
+      icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
+
+  - select:
+      name: Emby
+      policies:
+        - Lựa chọn Thủ Công
+      flatten: true
+      filter: ^(?=.*)(?!.*(?i:Lời mời|Giảm giá|Chu kỳ|Trang web|Dịch vụ khách hàng|Mua lại|Đăng ký|Traffic|Hết hạn|Đã hết hạn|Đã sử dụng|Liên hệ|E-mail|Lệnh công việc|Nhóm|Bán hàng|Thông báo|Bán lại|Phòng ngừa|🎮|\b(?:GAME|USE|USED|TOTAL|EXPIRE|EMAIL|Panel)\d{0,2}\b|\d{4}-\d{2}-\d{2})).*$
+      icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Emby.png
+
+  - select:
+      name: Chuyển hướng
+      policies:
+        - Lựa chọn Thủ Công
+        - DIRECT
+        - Singapore
+        - Hồng Kông
+        - Nhật Bản
+        - Đài Loan
+        - Hàn Quốc
+        - Hoa Kỳ
+        - Việt Nam
+      icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png
+
+  - auto_test:
+      name: Việt Nam
+      policies:
+        - Lựa chọn Thủ Công
+      flatten: true
+      filter: ^(?=.*(?i:🇻🇳|Việt Nam|Vietnam|Hà Nội|Hồ Chí Minh|\bVN\b))(?!.*(?i:🎮|\bGAME\b)).*$
+      tolerance: 50
+      icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/VN.png
+
+  - auto_test:
+      name: Singapore
+      policies:
+        - Lựa chọn Thủ Công
+      flatten: true
+      filter: ^(?=.*(?i:🇸🇬|Singapore|Singapura|\bSG\b))(?!.*(?i:🎮|\bGAME\b)).*$
+      tolerance: 50
+      icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
+
+  - auto_test:
+      name: Hồng Kông
+      policies:
+        - Lựa chọn Thủ Công
+      flatten: true
+      filter: ^(?=.*(?i:🇭🇰|Hồng Kông|Hong\s?Kong|\bHK\b))(?!.*(?i:🎮|\bGAME\b)).*$
+      tolerance: 50
+      icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
+
+  - auto_test:
+      name: Đài Loan
+      policies:
+        - Lựa chọn Thủ Công
+      flatten: true
+      filter: ^(?=.*(?i:🇹🇼|Đài Loan|Taiwan|Taipei|\bTW\b))(?!.*(?i:🎮|\bGAME\b)).*$
+      tolerance: 50
+      icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/China.png
+
+  - auto_test:
+      name: Nhật Bản
+      policies:
+        - Lựa chọn Thủ Công
+      flatten: true
+      filter: ^(?=.*(?i:🇯🇵|Nhật Bản|Japan|Tokyo|Osaka|\bJP\b))(?!.*(?i:🎮|\bGAME\b)).*$
+      tolerance: 50
+      icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
+
+  - auto_test:
+      name: Hàn Quốc
+      policies:
+        - Lựa chọn Thủ Công
+      flatten: true
+      filter: ^(?=.*(?i:🇰🇷|Hàn Quốc|Korea|Seoul|\bKR\b))(?!.*(?i:🎮|\bGAME\b)).*$
+      tolerance: 50
+      icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Korea.png
+
+  - auto_test:
+      name: Hoa Kỳ
+      policies:
+        - Lựa chọn Thủ Công
+      flatten: true
+      filter: ^(?=.*(?i:🇺🇸|Hoa Kỳ|United States|America|Los Angeles|San Jose|Seattle|Chicago|Dallas|New York|Phoenix|Portland|Oregon|Silicon Valley|\bUSA?\b))(?!.*(?i:🎮|\bGAME\b)).*$
+      tolerance: 50
+      icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
+
+rules:
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Lan.yaml
+      policy: DIRECT
+  - domain_suffix:
+      match: zalo.me
+      policy: DIRECT
+  - domain_suffix:
+      match: zadn.vn
+      policy: DIRECT
+  - domain_suffix:
+      match: zaloapp.com
+      policy: DIRECT
+  - domain_suffix:
+      match: zdn.vn
+      policy: DIRECT
+  - domain_suffix:
+      match: vn
+      policy: DIRECT
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/APNs.yaml
+      policy: Dịch vụ Apple
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Apple.yaml
+      policy: Dịch vụ Apple
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Reject.yaml
+      policy: REJECT
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/OpenAI.yaml
+      policy: AI
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Github.yaml
+      policy: Microsoft
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/OneDrive.yaml
+      policy: Microsoft
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Microsoft.yaml
+      policy: Microsoft
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/YouTube.yaml
+      policy: Truyền thông quốc tế
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Google.yaml
+      policy: Google
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Telegram.yaml
+      policy: Telegram
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Twitter.yaml
+      policy: Twitter
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Game.yaml
+      policy: Nền tảng chơi game
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Emby.yaml
+      policy: Emby
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Netflix.yaml
+      policy: Truyền thông quốc tế
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Disney.yaml
+      policy: Truyền thông quốc tế
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/HBO.yaml
+      policy: Truyền thông quốc tế
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Spotify.yaml
+      policy: Truyền thông quốc tế
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/PrimeVideo.yaml
+      policy: Truyền thông quốc tế
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/TikTok.yaml
+      policy: Truyền thông quốc tế
+  - rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/ProxyGFW.yaml
+      policy: Truyền thông quốc tế
+  - geoip:
+      match: VN
+      policy: DIRECT
+  - default:
+      policy: Chuyển hướng
+
+header_rewrites:
+  - delete:
+      match: ^https?://api\.revenuecat\.com/.+/(receipts$|subscribers(?:/|$))
+      name: X-RevenueCat-ETag
+      type: request
+  - delete:
+      match: ^https?://api\.revenuecat\.com/.+/(receipts$|subscribers(?:/|$))
+      name: x-revenuecat-etag
+      type: request
+
+scriptings:
+  - http_response:
+      name: Locket_Gold
+      match: ^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$)
+      script_url: https://raw.githubusercontent.com/Siuu224/shad/main/scripts/Locket.js
+      update_interval: 86400
+      body_required: true
+
+mitm:
+  enabled: false
+  hostnames:
+    - api.revenuecat.com
+
+http_captures: []
+
+modules:
+  - name: YouTube.Enhance.sgmodule
+    url: https://raw.githubusercontent.com/Maasea/sgmodule/master/YouTube.Enhance.sgmodule
+    enabled: false

@@ -1,0 +1,9 @@
+#!name=iTunes
+#!desc=iTunes verifyReceipt module (loads external third-party script from GitHub)
+#!url=https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/itunes.sgmodule
+
+[MITM]
+hostname = %APPEND% buy.itunes.apple.com
+
+[Script]
+iTunes = type=http-response, pattern=^https?:\/\/buy\.itunes\.apple\.com\/verifyReceipt$, requires-body=true, max-size=1048576, timeout=30, script-update-interval=86400, script-path=https://raw.githubusercontent.com/chxm1023/Rewrite/main/iTunes.js

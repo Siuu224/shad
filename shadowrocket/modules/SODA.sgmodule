@@ -1,0 +1,9 @@
+#!name=SODA
+#!desc=SODA module (loads external third-party script from GitHub)
+#!url=https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/SODA.sgmodule
+
+[MITM]
+hostname = %APPEND% purchase-soda-api.snow.me
+
+[Script]
+soda = type=http-response, pattern=^https?:\/\/purchase-soda-api\.snow\.me\/v\d\/purchase\/subscription\/subscriber\/status, requires-body=true, max-size=1048576, timeout=30, script-update-interval=86400, script-path=https://raw.githubusercontent.com/chxm1023/Rewrite/main/soda.js
