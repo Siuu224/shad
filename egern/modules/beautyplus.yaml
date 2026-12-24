@@ -1,0 +1,15 @@
+name: BeautyPlus
+description: BeautyPlus response module (script hosted in Siuu224/shad)
+
+mitm:
+  hostnames:
+    - api.mr.pixocial.com
+    - newbeee-api.beautyplus.com
+
+scriptings:
+  - http_response:
+      name: BeautyPlus
+      match: ^https:\/\/(api\.mr\.pixocial\.com\/v1\/manual_unlock|newbeee-api\.beautyplus\.com\/api\/v1\/asset\/balance)
+      script_url: https://raw.githubusercontent.com/Siuu224/shad/main/scripts/BeautyPlus.js
+      update_interval: 86400
+      body_required: true

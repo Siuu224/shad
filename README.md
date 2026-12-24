@@ -1,59 +1,70 @@
 # shad
 
-Cấu hình **Shadowrocket** và **Egern** tối ưu, sạch và an toàn cho người dùng Việt Nam.
+Clean, hardened **Shadowrocket** and **Egern** configurations optimized for Vietnam.
 
-## Link import
+## Import Links
 
-### Cấu hình chính
+### Main Profiles
 
-| Ứng dụng | Link copy/import |
+| App | Raw URL |
 | --- | --- |
 | **Shadowrocket** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/shadowrocket.conf` |
 | **Egern** | `https://raw.githubusercontent.com/Siuu224/shad/main/egern/egern.yaml` |
 
-### Modules (Shadowrocket)
+### Shadowrocket Modules
 
-| Module | Link copy/import | Nguồn script |
+| Module | Raw URL | Script Source |
 | --- | --- | --- |
-| **Locket Gold** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/Locket_ohb.sgmodule` | Nội bộ repo |
-| **BeautyPlus** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/BeautyPlus.sgmodule` | Nội bộ repo |
-| **Camera360** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/Camera360.sgmodule` | Bên thứ ba (GitLab) |
-| **SODA** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/SODA.sgmodule` | Bên thứ ba (GitHub) |
-| **SNOW** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/snow.sgmodule` | Bên thứ ba (GitHub) |
-| **iTunes** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/itunes.sgmodule` | Bên thứ ba (GitHub) |
+| **Locket Gold** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/Locket_ohb.sgmodule` | This repo |
+| **BeautyPlus** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/BeautyPlus.sgmodule` | This repo |
+| **Camera360** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/Camera360.sgmodule` | Third-party (GitLab, SHA-pinned) |
+| **SODA** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/SODA.sgmodule` | Third-party (GitHub, SHA-pinned) |
+| **SNOW** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/snow.sgmodule` | Third-party (GitHub, SHA-pinned) |
+| **iTunes** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/itunes.sgmodule` | Third-party (GitHub, SHA-pinned) |
 
-> `scripts/PicArt.js` là script độc lập (chưa có module kèm theo).
+### Egern Modules
 
-## Cách dùng nhanh
+| Module | Raw URL | Script Source |
+| --- | --- | --- |
+| **Locket Gold** | `https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/locket_gold.yaml` | This repo |
+| **BeautyPlus** | `https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/beautyplus.yaml` | This repo |
 
-1. Copy link cấu hình chính phía trên → dán vào **Shadowrocket** hoặc **Egern** để import.
-2. Thêm node/subscription proxy của bạn vào app (file cấu hình không chứa sẵn node).
-3. Nếu dùng module cần giải mã HTTPS: tự tạo và tin cậy chứng chỉ CA riêng trong app rồi mới bật `MITM`.
+> `scripts/PicArt.js` is kept as a standalone script without a bundled module.
 
-## Lưu ý bảo mật
+## Quick Start
 
-- Repo **không** chứa `ca-p12` hay `ca-passphrase`.
-- `MITM` và `http_captures` đều **tắt mặc định**.
-- Các module ghi chú **Bên thứ ba** tải script từ repo ngoài — cân nhắc trước khi bật.
+1. Copy a main profile URL above and import it into **Shadowrocket** or **Egern**.
+2. Add your own proxy nodes or subscription inside the app (no nodes are bundled).
+3. If you enable modules that intercept HTTPS, generate and trust your own CA certificate in the app first, then turn on `MITM`.
 
-## Cấu trúc thư mục
+## Security Notes
+
+- No `ca-p12` certificates or passphrases are stored in this repository.
+- `MITM`, `http_captures`, and all Egern modules are **disabled by default**.
+- Third-party scripts and modules (`Camera360`, `SODA`, `SNOW`, `iTunes`, `YouTube Enhance`) are **pinned to exact commit SHAs** to prevent unexpected upstream changes.
+
+## Repository Layout
 
 ```text
 shad/
+├── .github/workflows/
+│   └── validate.yml          # CI validation + weekly URL check
 ├── shadowrocket/
-│   ├── shadowrocket.conf
-│   └── modules/
+│   ├── shadowrocket.conf     # Main Shadowrocket profile
+│   └── modules/              # Shadowrocket .sgmodule files
 ├── egern/
-│   └── egern.yaml
-├── scripts/
+│   ├── egern.yaml            # Main Egern profile
+│   └── modules/              # Standalone Egern YAML modules
+├── scripts/                  # Cleaned JS scripts
 └── tools/
-    └── validate.py
+    └── validate.py           # Syntax, regex/ReDoS, security, and URL validator
 ```
 
-## Kiểm tra cục bộ
+## Local Validation
 
 ```bash
 python3 tools/validate.py
+python3 tools/validate.py --check-urls
 ```
 
-Yêu cầu: `python3`, `ruby` (có sẵn trên macOS), `node`.
+Requirements: `python3`, `node`, and either `PyYAML` or `ruby` (preinstalled on macOS and GitHub runners).

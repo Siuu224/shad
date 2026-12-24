@@ -1,10 +1,10 @@
 #!name=Camera360
-#!desc=Camera360 module (loads external third-party script from GitLab)
+#!desc=Camera360 module (third-party GitLab script pinned by commit SHA)
 #!url=https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/Camera360.sgmodule
-#!icon=https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/main/zishi-cs/zs13.png
+#!icon=https://raw.githubusercontent.com/LovedGM/Quantumult-X-TuBiao/6209268701c600e490403b93ee98943c611f373e/zishi-cs/zs13.png
 
 [MITM]
 hostname = %APPEND% *.camera360.com
 
 [Script]
-camera360 = type=http-response, pattern=^https?:\/\/.*\.camera360\.com\/(api\/(order\/purchase|iap\/check-receipt)|v\d\/operational-positions), requires-body=true, max-size=1048576, timeout=30, script-update-interval=86400, script-path=https://gitlab.com/ohoang7/ohb/-/raw/main/Script/camera360.js
+camera360 = type=http-response, pattern=^https?:\/\/.*\.camera360\.com\/(api\/(order\/purchase|iap\/check-receipt)|v\d\/operational-positions), requires-body=true, max-size=1048576, timeout=30, script-update-interval=86400, script-path=https://gitlab.com/ohoang7/ohb/-/raw/4c1956ef7ecc787437808e92d1192e6e911dfbc9/Script/camera360.js
