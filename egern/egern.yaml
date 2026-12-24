@@ -22,6 +22,21 @@ dns:
       - https://dns.google/dns-query
   forward:
     - wildcard:
+        match: '*.vn'
+        value: system
+    - wildcard:
+        match: '*.zalo.me'
+        value: system
+    - wildcard:
+        match: '*.apple.com'
+        value: system
+    - wildcard:
+        match: '*.cdn-apple.com'
+        value: system
+    - wildcard:
+        match: '*.icloud.com'
+        value: system
+    - wildcard:
         match: '*'
         value: SecureDNS
   public_ip_lookup_url: https://ifconfig.me/ip
