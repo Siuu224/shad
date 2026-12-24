@@ -4,32 +4,73 @@ Clean, hardened **Shadowrocket** and **Egern** configurations optimized for Viet
 
 ## Import Links
 
+Each link sits in its own block so you can use GitHub's **one-click copy button**.
+
 ### Main Profiles
 
-| App | Raw URL |
-| --- | --- |
-| **Shadowrocket** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/shadowrocket.conf` |
-| **Egern** | `https://raw.githubusercontent.com/Siuu224/shad/main/egern/egern.yaml` |
+**Shadowrocket**
+```text
+https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/shadowrocket.conf
+```
+
+**Egern**
+```text
+https://raw.githubusercontent.com/Siuu224/shad/main/egern/egern.yaml
+```
 
 ### Shadowrocket Modules
 
-| Module | Raw URL |
-| --- | --- |
-| **Locket Gold** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/Locket_ohb.sgmodule` |
-| **BeautyPlus** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/BeautyPlus.sgmodule` |
-| **Camera360** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/Camera360.sgmodule` |
-| **SODA** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/SODA.sgmodule` |
-| **SNOW** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/snow.sgmodule` |
+**Locket Gold**
+```text
+https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/Locket_ohb.sgmodule
+```
+
+**BeautyPlus**
+```text
+https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/BeautyPlus.sgmodule
+```
+
+**Camera360**
+```text
+https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/Camera360.sgmodule
+```
+
+**SODA**
+```text
+https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/SODA.sgmodule
+```
+
+**SNOW**
+```text
+https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/snow.sgmodule
+```
 
 ### Egern Modules
 
-| Module | Raw URL |
-| --- | --- |
-| **Locket Gold** | `https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/locket_gold.yaml` |
-| **BeautyPlus** | `https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/beautyplus.yaml` |
-| **Camera360** | `https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/camera360.yaml` |
-| **SODA** | `https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/soda.yaml` |
-| **SNOW** | `https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/snow.yaml` |
+**Locket Gold**
+```text
+https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/locket_gold.yaml
+```
+
+**BeautyPlus**
+```text
+https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/beautyplus.yaml
+```
+
+**Camera360**
+```text
+https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/camera360.yaml
+```
+
+**SODA**
+```text
+https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/soda.yaml
+```
+
+**SNOW**
+```text
+https://raw.githubusercontent.com/Siuu224/shad/main/egern/modules/snow.yaml
+```
 
 > `scripts/PicArt.js` is kept as a standalone script without a bundled module.
 
