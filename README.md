@@ -1,47 +1,59 @@
 # shad
 
-Cấu hình **Shadowrocket** và **Egern** đã được tối ưu, làm sạch và chuẩn hoá cho người dùng tại Việt Nam.
+Cấu hình **Shadowrocket** và **Egern** tối ưu, sạch và an toàn cho người dùng Việt Nam.
+
+## Link import
+
+### Cấu hình chính
+
+| Ứng dụng | Link copy/import |
+| --- | --- |
+| **Shadowrocket** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/shadowrocket.conf` |
+| **Egern** | `https://raw.githubusercontent.com/Siuu224/shad/main/egern/egern.yaml` |
+
+### Modules (Shadowrocket)
+
+| Module | Link copy/import | Nguồn script |
+| --- | --- | --- |
+| **Locket Gold** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/Locket_ohb.sgmodule` | Nội bộ repo |
+| **BeautyPlus** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/BeautyPlus.sgmodule` | Nội bộ repo |
+| **Camera360** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/Camera360.sgmodule` | Bên thứ ba (GitLab) |
+| **SODA** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/SODA.sgmodule` | Bên thứ ba (GitHub) |
+| **SNOW** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/snow.sgmodule` | Bên thứ ba (GitHub) |
+| **iTunes** | `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/modules/itunes.sgmodule` | Bên thứ ba (GitHub) |
+
+> `scripts/PicArt.js` là script độc lập (chưa có module kèm theo).
+
+## Cách dùng nhanh
+
+1. Copy link cấu hình chính phía trên → dán vào **Shadowrocket** hoặc **Egern** để import.
+2. Thêm node/subscription proxy của bạn vào app (file cấu hình không chứa sẵn node).
+3. Nếu dùng module cần giải mã HTTPS: tự tạo và tin cậy chứng chỉ CA riêng trong app rồi mới bật `MITM`.
+
+## Lưu ý bảo mật
+
+- Repo **không** chứa `ca-p12` hay `ca-passphrase`.
+- `MITM` và `http_captures` đều **tắt mặc định**.
+- Các module ghi chú **Bên thứ ba** tải script từ repo ngoài — cân nhắc trước khi bật.
 
 ## Cấu trúc thư mục
 
 ```text
 shad/
 ├── shadowrocket/
-│   ├── shadowrocket.conf      # Cấu hình chính cho Shadowrocket
-│   └── modules/               # Các module (.sgmodule)
+│   ├── shadowrocket.conf
+│   └── modules/
 ├── egern/
-│   └── egern.yaml             # Cấu hình chính cho Egern
-├── scripts/                   # Các script JS đã làm sạch & sửa lỗi
+│   └── egern.yaml
+├── scripts/
 └── tools/
-    └── validate.py            # Kiểm tra cú pháp YAML/conf/JS/regex & bảo mật
+    └── validate.py
 ```
 
-## Liên kết import nhanh
-
-- **Shadowrocket config**:
-  `https://raw.githubusercontent.com/Siuu224/shad/main/shadowrocket/shadowrocket.conf`
-- **Egern config**:
-  `https://raw.githubusercontent.com/Siuu224/shad/main/egern/egern.yaml`
-- **Modules (Shadowrocket)**:
-  - `shadowrocket/modules/Locket_ohb.sgmodule`
-  - `shadowrocket/modules/BeautyPlus.sgmodule`
-  - `shadowrocket/modules/Camera360.sgmodule` *(tải script từ nguồn GitLab bên thứ ba)*
-  - `shadowrocket/modules/SODA.sgmodule` *(tải script từ nguồn GitHub bên thứ ba)*
-  - `shadowrocket/modules/snow.sgmodule` *(tải script từ nguồn GitHub bên thứ ba)*
-  - `shadowrocket/modules/itunes.sgmodule` *(tải script từ nguồn GitHub bên thứ ba)*
-
-> Ghi chú: `scripts/PicArt.js` được giữ lại dưới dạng script độc lập (chưa có module `.sgmodule` kèm theo).
-
-## Bảo mật (Quan trọng)
-
-- Repo **không** chứa `ca-p12` hay `ca-passphrase`. Hãy tự tạo chứng chỉ CA riêng ngay trên **Shadowrocket** hoặc **Egern** trước khi bật `MITM`.
-- `MITM` và `http_captures` đều được **tắt mặc định** trong cấu hình.
-- Các module `Camera360`, `SODA`, `SNOW`, `iTunes` và module tuỳ chọn `YouTube.Enhance.sgmodule` (đang tắt mặc định trong `egern.yaml`) tải script từ nguồn bên thứ ba — hãy cân nhắc trước khi bật.
-
-## Kiểm tra cấu hình cục bộ
+## Kiểm tra cục bộ
 
 ```bash
 python3 tools/validate.py
 ```
 
-Yêu cầu: `python3`, `ruby` (có sẵn trên macOS để parse YAML), `node` (kiểm tra cú pháp JS).
+Yêu cầu: `python3`, `ruby` (có sẵn trên macOS), `node`.
